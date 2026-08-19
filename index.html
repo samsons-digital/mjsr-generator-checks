@@ -3090,8 +3090,9 @@ async function loadDieselDelivery() {
     deliveries = getDemoDeliveries();
   }
 
-  // Sort newest first by date (don't rely on sheet row order)
+  // Sort newest first by date, show only the 10 most recent
   deliveries.sort((a, b) => b.date.localeCompare(a.date));
+  deliveries = deliveries.slice(0, 10);
 
   // If the sheet has a more recent stock_after than our in-memory value, sync it
   if (deliveries.length > 0) {
