@@ -1355,10 +1355,10 @@
 
   <!-- Period selector -->
   <div class="period-tabs" id="overview-period-tabs">
-    <button class="period-tab" onclick="setOverviewPeriod('week',this)">This Week</button>
+    <button class="period-tab active" onclick="setOverviewPeriod('week',this)">This Week</button>
     <button class="period-tab" onclick="setOverviewPeriod('month',this)">This Month</button>
     <button class="period-tab" onclick="setOverviewPeriod('year',this)">This Year</button>
-    <button class="period-tab active" onclick="setOverviewPeriod('all',this)">All Time</button>
+    <button class="period-tab" onclick="setOverviewPeriod('all',this)">All Time</button>
   </div>
 
   <div id="overview-loading" style="text-align:center;padding:40px;color:var(--muted);">
@@ -2947,7 +2947,7 @@ function clearDieselLogFilters() {
 }
 
 // ── DIESEL OVERVIEW TAB ───────────────────────────────────
-let overviewPeriod = 'all';
+let overviewPeriod = 'month';
 
 function setOverviewPeriod(period, btn) {
   overviewPeriod = period;
@@ -2966,42 +2966,19 @@ async function loadDieselOverview() {
 
 function getFilteredHistory(period) {
   const now = new Date();
-  const MONTH_IDX = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
-
-  if (period === 'all') return DIESEL_HISTORY;
-
-  const sorted = [...DIESEL_HISTORY].sort((a, b) => {
-    const [am, ay] = a.month.split(' ');
-    const [bm, by_] = b.month.split(' ');
-    return new Date(parseInt(ay), MONTH_IDX[am]||0, 1) - new Date(parseInt(by_), MONTH_IDX[bm]||0, 1);
+  return DIESEL_HISTORY.filter(r => {
+    if (period === 'all') return true;
+    const [mStr, yStr] = r.month.split(' ');
+    const months = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+    const rDate = new Date(parseInt(yStr), months[mStr] || 0, 1);
+    if (period === 'year') return rDate.getFullYear() === now.getFullYear();
+    if (period === 'month') return rDate.getMonth() === now.getMonth() && rDate.getFullYear() === now.getFullYear();
+    if (period === 'week') {
+      const weekAgo = new Date(now); weekAgo.setDate(weekAgo.getDate()-7);
+      return rDate >= weekAgo;
+    }
+    return true;
   });
-
-  if (period === 'week') {
-    // Monthly history has no week granularity — show the most recent recorded month
-    return sorted.slice(-1);
-  }
-
-  if (period === 'month') {
-    // Try current calendar month first; fall back to most recent month with data
-    const curYear = now.getFullYear();
-    const curMonth = now.getMonth();
-    const thisMonth = DIESEL_HISTORY.filter(r => {
-      const [mStr, yStr] = r.month.split(' ');
-      return parseInt(yStr) === curYear && (MONTH_IDX[mStr]||0) === curMonth;
-    });
-    return thisMonth.length > 0 ? thisMonth : sorted.slice(-1);
-  }
-
-  if (period === 'year') {
-    // Try current year first; fall back to most recent year with data
-    const curYear = now.getFullYear();
-    const thisYear = DIESEL_HISTORY.filter(r => parseInt(r.month.split(' ')[1]) === curYear);
-    if (thisYear.length > 0) return thisYear;
-    const latestYear = Math.max(...DIESEL_HISTORY.map(r => parseInt(r.month.split(' ')[1])));
-    return DIESEL_HISTORY.filter(r => parseInt(r.month.split(' ')[1]) === latestYear);
-  }
-
-  return DIESEL_HISTORY;
 }
 
 function renderDieselOverview() {
@@ -3098,8 +3075,8 @@ function renderDieselOverview() {
 
 // ── DIESEL DELIVERY TAB ───────────────────────────────────
 async function loadDieselDelivery() {
-  const stock = getRunningStock();
-  renderStockHero('delivery-stock-hero', stock);
+  // Render hero with current known stock while we wait for the fetch
+  renderStockHero('delivery-stock-hero', getRunningStock());
 
   document.getElementById('delivery-loading').style.display = 'block';
   document.getElementById('delivery-content').style.display = 'none';
@@ -3113,6 +3090,19 @@ async function loadDieselDelivery() {
     deliveries = getDemoDeliveries();
   }
 
+  // Sort newest first by date (don't rely on sheet row order)
+  deliveries.sort((a, b) => b.date.localeCompare(a.date));
+
+  // If the sheet has a more recent stock_after than our in-memory value, sync it
+  if (deliveries.length > 0) {
+    const latestSheetStock = parseFloat(deliveries[0].stock_after);
+    if (!isNaN(latestSheetStock) && latestSheetStock > 0 && DIESEL_STOCK_OVERRIDE === null) {
+      // Only sync if we haven't applied a manual override this session
+      liveStockLitres = latestSheetStock;
+    }
+  }
+
+  renderStockHero('delivery-stock-hero', getRunningStock());
   renderDeliveryHistory(deliveries);
   document.getElementById('delivery-loading').style.display = 'none';
   document.getElementById('delivery-content').style.display = 'block';
@@ -3120,19 +3110,20 @@ async function loadDieselDelivery() {
 
 function renderDeliveryHistory(deliveries) {
   let tbody = '';
-  let cumStock = getRunningStock();
-  // Show most recent first
-  [...deliveries].reverse().forEach(d => {
-    const total = d.litres && d.price ? (d.litres * d.price).toLocaleString() : '—';
+  // deliveries already sorted newest-first by loadDieselDelivery
+  deliveries.forEach(d => {
+    const total = d.litres && d.price ? (parseFloat(d.litres) * parseFloat(d.price)).toLocaleString() : '—';
+    const stockAfterNum = parseFloat(d.stock_after) || 0;
+    const stockCls = stockAfterNum > 0 && stockAfterNum <= getEffectivePar() ? 'color:var(--amber);font-weight:700;' : 'font-weight:600;';
     tbody += `<tr>
       <td>${d.date}</td>
-      <td style="font-weight:700;color:var(--green);">${(d.litres||0).toLocaleString()} L</td>
+      <td style="font-weight:700;color:var(--green);">${(parseFloat(d.litres)||0).toLocaleString()} L</td>
       <td>${d.supplier || '—'}</td>
-      <td>${d.price ? 'PKR ' + d.price : '—'}</td>
+      <td>${d.price ? 'PKR ' + parseFloat(d.price).toLocaleString() : '—'}</td>
       <td>${total !== '—' ? 'PKR ' + total : '—'}</td>
       <td style="color:var(--muted);font-size:11px;">${d.invoice || '—'}</td>
       <td>${d.received_by || '—'}</td>
-      <td style="font-weight:600;">${(d.stock_after || 0).toLocaleString()} L</td>
+      <td style="${stockCls}">${stockAfterNum.toLocaleString()} L</td>
     </tr>`;
   });
   document.getElementById('delivery-body').innerHTML = tbody || '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:30px;">No deliveries logged yet.</td></tr>';
