@@ -1355,10 +1355,10 @@
 
   <!-- Period selector -->
   <div class="period-tabs" id="overview-period-tabs">
-    <button class="period-tab active" onclick="setOverviewPeriod('week',this)">This Week</button>
+    <button class="period-tab" onclick="setOverviewPeriod('week',this)">This Week</button>
     <button class="period-tab" onclick="setOverviewPeriod('month',this)">This Month</button>
     <button class="period-tab" onclick="setOverviewPeriod('year',this)">This Year</button>
-    <button class="period-tab" onclick="setOverviewPeriod('all',this)">All Time</button>
+    <button class="period-tab active" onclick="setOverviewPeriod('all',this)">All Time</button>
   </div>
 
   <div id="overview-loading" style="text-align:center;padding:40px;color:var(--muted);">
@@ -2947,7 +2947,7 @@ function clearDieselLogFilters() {
 }
 
 // ── DIESEL OVERVIEW TAB ───────────────────────────────────
-let overviewPeriod = 'month';
+let overviewPeriod = 'all';
 
 function setOverviewPeriod(period, btn) {
   overviewPeriod = period;
@@ -2966,19 +2966,42 @@ async function loadDieselOverview() {
 
 function getFilteredHistory(period) {
   const now = new Date();
-  return DIESEL_HISTORY.filter(r => {
-    if (period === 'all') return true;
-    const [mStr, yStr] = r.month.split(' ');
-    const months = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
-    const rDate = new Date(parseInt(yStr), months[mStr] || 0, 1);
-    if (period === 'year') return rDate.getFullYear() === now.getFullYear();
-    if (period === 'month') return rDate.getMonth() === now.getMonth() && rDate.getFullYear() === now.getFullYear();
-    if (period === 'week') {
-      const weekAgo = new Date(now); weekAgo.setDate(weekAgo.getDate()-7);
-      return rDate >= weekAgo;
-    }
-    return true;
+  const MONTH_IDX = {Jan:0,Feb:1,Mar:2,Apr:3,May:4,Jun:5,Jul:6,Aug:7,Sep:8,Oct:9,Nov:10,Dec:11};
+
+  if (period === 'all') return DIESEL_HISTORY;
+
+  const sorted = [...DIESEL_HISTORY].sort((a, b) => {
+    const [am, ay] = a.month.split(' ');
+    const [bm, by_] = b.month.split(' ');
+    return new Date(parseInt(ay), MONTH_IDX[am]||0, 1) - new Date(parseInt(by_), MONTH_IDX[bm]||0, 1);
   });
+
+  if (period === 'week') {
+    // Monthly history has no week granularity — show the most recent recorded month
+    return sorted.slice(-1);
+  }
+
+  if (period === 'month') {
+    // Try current calendar month first; fall back to most recent month with data
+    const curYear = now.getFullYear();
+    const curMonth = now.getMonth();
+    const thisMonth = DIESEL_HISTORY.filter(r => {
+      const [mStr, yStr] = r.month.split(' ');
+      return parseInt(yStr) === curYear && (MONTH_IDX[mStr]||0) === curMonth;
+    });
+    return thisMonth.length > 0 ? thisMonth : sorted.slice(-1);
+  }
+
+  if (period === 'year') {
+    // Try current year first; fall back to most recent year with data
+    const curYear = now.getFullYear();
+    const thisYear = DIESEL_HISTORY.filter(r => parseInt(r.month.split(' ')[1]) === curYear);
+    if (thisYear.length > 0) return thisYear;
+    const latestYear = Math.max(...DIESEL_HISTORY.map(r => parseInt(r.month.split(' ')[1])));
+    return DIESEL_HISTORY.filter(r => parseInt(r.month.split(' ')[1]) === latestYear);
+  }
+
+  return DIESEL_HISTORY;
 }
 
 function renderDieselOverview() {
