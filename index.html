@@ -539,15 +539,14 @@
   <button class="active" onclick="switchTab('submit')">Submit Log</button>
   <button onclick="switchTab('dashboard')">Dashboard</button>
   <button onclick="switchTab('report')">Report</button>
-  <button onclick="switchTab('sub-log')">Submission Log</button>
+  <button class="mgr" style="display:none" onclick="switchTab('sub-log')">Submission Log</button>
   <button onclick="switchTab('maint-log')">Maintenance Log</button>
-  <button onclick="switchTab('operators')">Operators</button>
-  <button onclick="switchTab('maint-config')">Maint Config</button>
+  <button class="mgr" style="display:none" onclick="switchTab('maint-config')">Maint Config</button>
   <button onclick="switchTab('diesel-log')" style="border-left:2px solid var(--border);margin-left:6px;">⛽ Diesel Log</button>
   <button onclick="switchTab('diesel-overview')">⛽ Overview</button>
   <button onclick="switchTab('diesel-delivery')">⛽ Deliveries</button>
   <button onclick="switchTab('diesel-out')">⛽ Diesel Out</button>
-  <button onclick="switchTab('diesel-config')">⛽ Diesel Config</button>
+  <button class="mgr" style="display:none" onclick="switchTab('diesel-config')">⛽ Diesel Config</button>
 </nav>
 
 <!-- ============================================================
@@ -1069,102 +1068,6 @@
 </div>
 
 <!-- ============================================================
-     TAB: OPERATORS
-     ============================================================ -->
-<div id="tab-operators" class="page">
-  <div class="section-title"><span class="accent">👷</span> Operators</div>
-
-  <div id="ops-loading" style="text-align:center;padding:40px;color:var(--muted);">
-    <div class="spinner" style="margin:0 auto 12px;"></div>Loading operators…
-  </div>
-
-  <div id="ops-content" style="display:none;">
-
-    <!-- Add operator -->
-    <div class="section-title" style="font-size:16px;"><span class="accent">➕</span> Add Operator</div>
-    <div class="config-panel" style="margin-bottom:24px;">
-      <div class="form-grid">
-        <div class="form-group">
-          <label>Full Name</label>
-          <input type="text" id="new-op-name" placeholder="e.g. Muhammad Tariq">
-        </div>
-        <div class="form-group">
-          <label>Role / Title</label>
-          <input type="text" id="new-op-role" placeholder="e.g. Generator Operator">
-        </div>
-        <div class="form-group">
-          <label>Generator Access</label>
-          <select id="new-op-access">
-            <option value="All">All Generators</option>
-            <option value="340 KVA">340 KVA only</option>
-            <option value="110 KVA">110 KVA only</option>
-            <option value="500 KVA">500 KVA only</option>
-          </select>
-        </div>
-        <div class="form-group" style="align-self:flex-end;">
-          <button class="btn-submit" style="padding:10px 24px;font-size:14px;" onclick="addOperator()">+ Add Operator</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- Operators table -->
-    <div class="section-title" style="font-size:16px;"><span class="accent">👤</span> Current Operators</div>
-    <div style="font-size:12px;color:var(--muted);margin-bottom:12px;" id="ops-count"></div>
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>#</th>
-            <th>Name</th>
-            <th>Role</th>
-            <th>Generator Access</th>
-            <th>Actions</th>
-          </tr>
-        </thead>
-        <tbody id="ops-table-body"></tbody>
-      </table>
-    </div>
-
-    <!-- Edit operator modal trigger note -->
-    <div style="margin-top:14px;font-size:12px;color:var(--muted);">
-      Click Edit on any row to update an operator's name, role, or access level.
-    </div>
-  </div>
-</div>
-
-<!-- EDIT OPERATOR MODAL -->
-<div class="modal-overlay" id="edit-op-modal">
-  <div class="modal" style="max-width:420px;">
-    <h2>✏️ Edit Operator</h2>
-    <p>Update the operator's details below.</p>
-    <input type="hidden" id="edit-op-index">
-    <div class="form-grid" style="margin-top:16px;">
-      <div class="form-group full">
-        <label>Full Name</label>
-        <input type="text" id="edit-op-name">
-      </div>
-      <div class="form-group full">
-        <label>Role / Title</label>
-        <input type="text" id="edit-op-role">
-      </div>
-      <div class="form-group full">
-        <label>Generator Access</label>
-        <select id="edit-op-access">
-          <option value="All">All Generators</option>
-          <option value="340 KVA">340 KVA only</option>
-          <option value="110 KVA">110 KVA only</option>
-          <option value="500 KVA">500 KVA only</option>
-        </select>
-      </div>
-    </div>
-    <div style="display:flex;gap:10px;margin-top:18px;">
-      <button class="btn-submit" style="flex:1;" onclick="saveOperatorEdit()">💾 Save</button>
-      <button class="btn-secondary" style="flex:1;" onclick="closeEditOpModal()">Cancel</button>
-    </div>
-  </div>
-</div>
-
-<!-- ============================================================
      TAB: MAINT CONFIG
      ============================================================ -->
 <div id="tab-maint-config" class="page">
@@ -1287,7 +1190,7 @@
         </div>
         <div class="form-group">
           <label>Alert Recipient (GM)</label>
-          <input type="email" value="martin.schultz@malamjabbaresort.com" readonly style="color:var(--muted);">
+          <input type="email" value="" placeholder="Not set" readonly style="color:var(--muted);">
         </div>
       </div>
       <p style="font-size:11px;color:var(--muted);margin-top:10px;">Alerts trigger automatically when: Overall Status = Fault or Out of Service, or any maintenance item is Overdue. Configured in GAS backend.</p>
@@ -1355,8 +1258,7 @@
 
   <!-- Period selector -->
   <div class="period-tabs" id="overview-period-tabs">
-    <button class="period-tab active" onclick="setOverviewPeriod('week',this)">This Week</button>
-    <button class="period-tab" onclick="setOverviewPeriod('month',this)">This Month</button>
+    <button class="period-tab active" onclick="setOverviewPeriod('month',this)">This Month</button>
     <button class="period-tab" onclick="setOverviewPeriod('year',this)">This Year</button>
     <button class="period-tab" onclick="setOverviewPeriod('all',this)">All Time</button>
   </div>
@@ -1381,7 +1283,7 @@
     <div class="table-wrap">
       <table>
         <thead>
-          <tr><th>Month</th><th>340 KVA</th><th>110 KVA</th><th>500 KVA</th><th>Other Gens</th><th>Vehicles & Machinery</th><th>Total Used</th><th>Received</th><th>Running Stock</th></tr>
+          <tr><th>Month</th><th>340 KVA</th><th>110 KVA</th><th>500 KVA</th><th>Other Gens</th><th>Vehicles & Other</th><th>Total Used</th><th>Received</th></tr>
         </thead>
         <tbody id="monthly-trend-body"></tbody>
       </table>
@@ -1640,19 +1542,6 @@
     </div>
   </div>
 
-  <!-- Min par level config -->
-  <div class="section-title" style="font-size:16px;"><span class="accent">⚠️</span> Minimum Par Level</div>
-  <div class="config-panel" style="margin-bottom:24px;">
-    <p style="font-size:13px;color:var(--muted);margin-bottom:14px;">When stock falls to or below this level, an automatic email alert is sent to Asif (Electrical Dept) and the stock bar turns amber. Currently set to <strong id="dc-current-par">1,500 L</strong>.</p>
-    <div style="display:flex;gap:12px;align-items:flex-end;flex-wrap:wrap;">
-      <div class="form-group" style="flex:1;min-width:160px;">
-        <label>New Minimum Par (Litres)</label>
-        <input type="number" id="dc-new-par" placeholder="1500" min="100" step="100" value="1500">
-      </div>
-      <button class="btn-submit" style="width:auto;padding:12px 24px;" onclick="saveParLevel()">💾 Save Par Level</button>
-    </div>
-  </div>
-
   <!-- Adjustment history -->
   <div class="section-title" style="font-size:16px;"><span class="accent">📋</span> Adjustment History</div>
   <div id="dc-history-loading" style="text-align:center;padding:30px;color:var(--muted);">
@@ -1670,59 +1559,30 @@
   </div>
 </div>
 
-<!-- PIN MODAL -->
-<div class="modal-overlay" id="pin-modal">
-  <div class="modal">
-    <h2>🔐 Maintenance Access</h2>
-    <p>Enter the PIN to access Maintenance Log and Configuration panels.</p>
-    <div class="pin-dots">
-      <div class="pin-dot" id="pd0"></div>
-      <div class="pin-dot" id="pd1"></div>
-      <div class="pin-dot" id="pd2"></div>
-      <div class="pin-dot" id="pd3"></div>
-    </div>
-    <div class="pin-pad">
-      <button class="pin-btn" onclick="pinDigit(1)">1</button>
-      <button class="pin-btn" onclick="pinDigit(2)">2</button>
-      <button class="pin-btn" onclick="pinDigit(3)">3</button>
-      <button class="pin-btn" onclick="pinDigit(4)">4</button>
-      <button class="pin-btn" onclick="pinDigit(5)">5</button>
-      <button class="pin-btn" onclick="pinDigit(6)">6</button>
-      <button class="pin-btn" onclick="pinDigit(7)">7</button>
-      <button class="pin-btn" onclick="pinDigit(8)">8</button>
-      <button class="pin-btn" onclick="pinDigit(9)">9</button>
-      <button class="pin-btn pin-clear" onclick="pinClear()">CLR</button>
-      <button class="pin-btn" onclick="pinDigit(0)">0</button>
-      <button class="pin-btn pin-enter" onclick="pinEnter()">OK</button>
-    </div>
-    <div class="pin-error" id="pin-error">Incorrect PIN. Please try again.</div>
-  </div>
-</div>
-
 <!-- TOAST -->
 <div class="toast" id="toast">
   <span id="toast-icon">✅</span>
   <span id="toast-msg">Submitted successfully.</span>
 </div>
 
+<script src="/mjsr-staff-login/signin.js"></script>
 <script>
 // ── CONFIG ──────────────────────────────────────────────────
 const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwv1N0muKTB6IEjS4SLBxjiKa_JzlChsDtzoMbjnEg4Z3kdlas7lfcnh6qT0r2b8akD/exec';
-const PIN = '1234';
 const GENS = {
   '340': { label: '340 KVA', model: 'P126Ti', serial: '433505', color: '#3b82f6', class: 'c340' },
   '110': { label: '110 KVA', model: '2428-1500', serial: '513544', color: '#8b5cf6', class: 'c110' },
   '500': { label: '500 KVA', model: 'DC13 072A', serial: '7323374', color: '#f59e0b', class: 'c500' }
 };
 
+let me = { name: '', level: 'staff' };
+const NO_LOAD = 'Could not load. Please check the internet and open this page again.';
+const NOT_SAVED = 'No connection. Not saved. Your form is still here, please try again.';
+
 let selectedGen = '340';
-let pinTarget = null;
-let pinBuffer = '';
-let maintUnlocked = false;
-let subLogUnlocked = false;
 
 // ── INIT ────────────────────────────────────────────────────
-document.addEventListener('DOMContentLoaded', () => {
+document.addEventListener('DOMContentLoaded', async () => {
   const today = new Date().toISOString().slice(0,10);
   const d30 = new Date(); d30.setDate(d30.getDate()-30);
   document.getElementById('f-date').value = today;
@@ -1741,19 +1601,29 @@ document.addEventListener('DOMContentLoaded', () => {
   updateClock();
   setInterval(updateClock, 1000);
 
-  // ── SCRIPT URL CHECK ── show a clear banner if not yet configured
-  if (!SCRIPT_URL || SCRIPT_URL === 'YOUR_GAS_EXEC_URL_HERE') {
-    const banner = document.createElement('div');
-    banner.id = 'url-warning';
-    banner.style.cssText = 'background:#fef3c7;border-bottom:2px solid #d97706;padding:10px 24px;font-size:13px;color:#92400e;display:flex;align-items:center;gap:10px;';
-    banner.innerHTML = '<span style="font-size:18px;">⚠️</span><strong>Portal not connected to Google Sheets.</strong>&nbsp; Open index.html and replace <code>YOUR_GAS_EXEC_URL_HERE</code> with your deployed GAS /exec URL. Submissions will not save until this is done.';
-    document.querySelector('nav').after(banner);
+  me = await Staff.ready('mjsr-generator-checks');
+  myName();
+  if (me.level === 'view') {   // sees all pages, the forms are away
+    viewOnly(`nav button[onclick="switchTab('submit')"],#tab-submit,.config-panel:has(#nm-gen),.section-title:has(+ .config-panel #nm-gen),.config-panel:has(#del-litres),.section-title:has(+ .config-panel #del-litres),.config-panel:has(#issue-litres),.section-title:has(+ .config-panel #issue-litres),.config-panel:has(#dc-actual-stock),.section-title:has(+ .config-panel #dc-actual-stock),[onclick^="saveConfig("],[onclick^="openEditModal("],[onclick^="deleteRow("]`);
+    document.querySelectorAll('#tab-maint-config input').forEach(i => i.readOnly = true);
+    switchTab('dashboard');
   }
-
+  if (me.level === 'manager' || me.level === 'view') document.querySelectorAll('.mgr').forEach(b => b.style.display = '');
   loadDashboard();
   loadReport();
   initLiveStock(); // fetch persistent stock level from GAS — survives page reloads
 });
+
+function viewOnly(hide) {
+  const s = document.createElement('style'); s.textContent = hide + '{display:none!important}'; document.head.appendChild(s);
+  const d = document.createElement('div'); d.id = 'view-note'; d.textContent = 'You can see everything here. To change something, please ask Ghazan.';
+  d.style.cssText = 'padding:9px 14px;font:14px system-ui,sans-serif;color:#12263f;background:#e6f4f1;text-align:center'; document.body.prepend(d);
+}
+
+// Your own name is filled in. If you send it for someone else, write that person's name.
+function myName() {
+  ['f-operator','nm-tech','issue-by','del-received-by','dc-adjusted-by'].forEach(id => { const el = document.getElementById(id); if (!el.value) el.value = me.name; });
+}
 
 function updateClock() {
   const now = new Date();
@@ -1764,11 +1634,7 @@ function updateClock() {
 
 // ── TABS ────────────────────────────────────────────────────
 function switchTab(id) {
-  if ((id === 'maint-log' || id === 'maint-config' || id === 'sub-log' || id === 'operators' || id === 'diesel-config') && !maintUnlocked) {
-    pinTarget = id;
-    document.getElementById('pin-modal').classList.add('show');
-    return;
-  }
+  if (['sub-log','maint-config','diesel-config'].includes(id) && me.level === 'staff') return;
   document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
   document.getElementById('tab-' + id).classList.add('active');
@@ -1780,7 +1646,6 @@ function switchTab(id) {
   if (id === 'report')         loadReport();
   if (id === 'sub-log')        loadSubLog();
   if (id === 'maint-log')      loadMaintLog();
-  if (id === 'operators')      loadOperators();
   if (id === 'maint-config')   loadConfig();
   if (id === 'diesel-log')      loadDieselLog();
   if (id === 'diesel-overview') loadDieselOverview();
@@ -1825,26 +1690,30 @@ function setSyncState(state, label) {
 }
 
 // ── API CALL ─────────────────────────────────────────────────
+let sending = false;
 async function apiCall(payload) {
-  const isRead = ['getDashboard','getReport','getMaintLog','getConfig',
-                  'getDieselLog','getDieselDeliveries','getDieselAdjustments',
-                  'getCurrentStock'].includes(payload.action);
-
+  const isRead = /^get/.test(payload.action);
+  if (!isRead && sending) return { status: 'wait' };        // a double press sends once
+  if (!isRead) sending = true;
   setSyncState(isRead ? 'receiving' : 'sending', isRead ? 'Receiving' : 'Sending');
-
   try {
-    const res = await fetch(SCRIPT_URL, {
-      method: 'POST',
-      headers: { 'Content-Type': 'text/plain' },
-      body: JSON.stringify(payload)
-    });
-    const data = await res.json();
+    const data = await Staff.post(SCRIPT_URL, payload);
+    if (isRead && data.status !== 'ok') throw new Error(data.message || 'Could not load.');
     setSyncState('success', 'Synced ✓');
     return data;
   } catch(err) {
     setSyncState('error', 'Error');
     throw err;
-  }
+  } finally { if (!isRead) sending = false; }
+}
+// Sends an entry. Returns the answer when it is really saved, else says so and returns null.
+async function save(payload) {
+  try {
+    const r = await apiCall(payload);
+    if (r.status === 'ok') return r;
+    if (r.status !== 'wait') showToast('Not saved: ' + (r.message || 'please try again.'), 'error');
+  } catch(e) { showToast(NOT_SAVED, 'error'); }
+  return null;
 }
 
 // ── SUBMIT LOG ───────────────────────────────────────────────
@@ -1878,18 +1747,9 @@ async function submitLog() {
     ...checks
   };
 
-  try {
-    const r = await apiCall(payload);
-    if (r.status === 'ok') {
-      showToast('Daily check logged successfully.', 'success');
-      document.getElementById('f-remarks').value = '';
-      document.getElementById('f-meter').value = '';
-    } else {
-      showToast('Error: ' + (r.message || 'Unknown error from server.'), 'error');
-    }
-  } catch(e) {
-    showToast('Could not reach Google Sheets. Check your internet connection and verify the GAS URL is deployed correctly.', 'error');
-  }
+  if (!await save(payload)) return;
+  showToast('Daily check logged successfully.', 'success');
+  ['f-remarks','f-meter','f-diesel-used','f-diesel-notes'].forEach(id => document.getElementById(id).value = '');
 }
 
 // ── SUBMIT MAINTENANCE ───────────────────────────────────────
@@ -1909,17 +1769,10 @@ async function submitMaint() {
     notes: document.getElementById('nm-notes').value
   };
 
-  try {
-    const r = await apiCall(payload);
-    if (r.status === 'ok') {
-      showToast('Maintenance record saved.', 'success');
-      loadMaintLog();
-    } else {
-      showToast('Error: ' + (r.message || 'Unknown error from server.'), 'error');
-    }
-  } catch(e) {
-    showToast('Could not reach Google Sheets. Check your internet connection and GAS URL.', 'error');
-  }
+  if (!await save(payload)) return;
+  showToast('Maintenance record saved.', 'success');
+  document.getElementById('nm-oh').value = ''; document.getElementById('nm-notes').value = '';
+  loadMaintLog();
 }
 
 // ── DASHBOARD ────────────────────────────────────────────────
@@ -1932,7 +1785,7 @@ async function loadDashboard() {
     const result = await apiCall({ action: 'getDashboard' });
     data = (result && result.status === 'ok') ? result : null;
   } catch(e) { data = null; }
-  if (!data) data = getDemoData();
+  if (!data) { document.getElementById('dash-loading').textContent = NO_LOAD; return; }
 
   renderDashboard(data);
   document.getElementById('dash-loading').style.display = 'none';
@@ -1964,7 +1817,7 @@ function renderDashboard(d) {
   document.getElementById('dash-tiles').innerHTML = tilesHtml;
 
   // Gen status cards
-  const genData = d.generators || getDemoGenData();
+  const genData = d.generators || {};
   let cards = '';
   for (const kva of ['340','110','500']) {
     const g = genData[kva] || {};
@@ -1999,7 +1852,7 @@ function renderDashboard(d) {
   document.getElementById('gen-status-cards').innerHTML = cards;
 
   // Recent log
-  const rows = d.recent_logs || getDemoLogs();
+  const rows = d.recent_logs || [];
   let tbody = '';
   for (const r of rows) {
     const badgeCls = r.overall === 'OK' ? 'badge-green' : r.overall === 'Fault' ? 'badge-red' : 'badge-amber';
@@ -2036,7 +1889,7 @@ async function loadReport() {
   try {
     data = await apiCall({ action: 'getReport', generator: gen, from, to, status });
   } catch(e) {
-    data = { logs: getDemoLogs(), counts: { total: 3, ok: 2, fault: 0, maint: 1 } };
+    document.getElementById('report-loading').textContent = NO_LOAD; return;
   }
 
   const logs = data.logs || [];
@@ -2093,10 +1946,7 @@ async function loadMaintLog() {
     data = null;
   }
 
-  // Always fall through to render — never leave spinner stuck
-  if (!data) {
-    data = { due_items: getDemoDueItems(), history: getDemoMaintHistory() };
-  }
+  if (!data) { document.getElementById('maint-loading').textContent = NO_LOAD; return; }
 
   renderMaintLog(data);
   document.getElementById('maint-loading').style.display = 'none';
@@ -2104,7 +1954,7 @@ async function loadMaintLog() {
 }
 
 function renderMaintLog(data) {
-  const due = data.due_items || getDemoDueItems();
+  const due = data.due_items || [];
   let overdue = 0, dueSoon = 0, ok = 0;
   due.forEach(item => {
     if (item.hours_until_due < 0) overdue++;
@@ -2207,7 +2057,7 @@ function renderMaintLog(data) {
   }
 
   document.getElementById('maint-schedule-panels').innerHTML = panels;
-  renderMaintHistory(data.history || getDemoMaintHistory());
+  renderMaintHistory(data.history || []);
 }
 
 function renderMaintHistory(rows) {
@@ -2232,81 +2082,6 @@ function filterMaintHistory() {
   loadMaintLog();
 }
 
-// ── OPERATORS TAB ─────────────────────────────────────────────
-async function loadOperators() {
-  document.getElementById('ops-loading').style.display = 'block';
-  document.getElementById('ops-content').style.display = 'none';
-
-  let data;
-  try {
-    const result = await apiCall({ action: 'getConfig' });
-    data = (result && result.status === 'ok') ? result : null;
-  } catch(e) { data = null; }
-  if (!data) data = { operators: getDemoOperators() };
-
-  operatorList = data.operators || [];
-  renderOperatorsTab(operatorList);
-
-  document.getElementById('ops-loading').style.display = 'none';
-  document.getElementById('ops-content').style.display = 'block';
-}
-
-function renderOperatorsTab(ops) {
-  document.getElementById('ops-count').textContent = `${ops.length} operator${ops.length !== 1 ? 's' : ''} registered`;
-  let tbody = '';
-  ops.forEach((o, i) => {
-    const accessBadge = o.gen_access === 'All' ? 'badge-green' : 'badge-blue';
-    tbody += `<tr>
-      <td style="color:var(--muted);font-size:11px;">${i+1}</td>
-      <td style="font-weight:600;">${o.name}</td>
-      <td style="color:var(--muted);">${o.role}</td>
-      <td><span class="badge ${accessBadge}">${o.gen_access || 'All'}</span></td>
-      <td style="white-space:nowrap;">
-        <button class="btn-secondary" style="padding:4px 12px;font-size:11px;margin-right:6px;" onclick="openEditOpModal(${i})">✏️ Edit</button>
-        <button class="btn-secondary" style="padding:4px 12px;font-size:11px;color:var(--red);border-color:#fca5a5;" onclick="removeOperator(${i})">🗑 Remove</button>
-      </td>
-    </tr>`;
-  });
-  document.getElementById('ops-table-body').innerHTML = tbody ||
-    '<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:30px;">No operators added yet. Use the form above to add your first operator.</td></tr>';
-}
-
-function openEditOpModal(index) {
-  const o = operatorList[index];
-  if (!o) return;
-  document.getElementById('edit-op-index').value = index;
-  document.getElementById('edit-op-name').value = o.name;
-  document.getElementById('edit-op-role').value = o.role;
-  document.getElementById('edit-op-access').value = o.gen_access || 'All';
-  document.getElementById('edit-op-modal').classList.add('show');
-}
-
-function closeEditOpModal() {
-  document.getElementById('edit-op-modal').classList.remove('show');
-}
-
-async function saveOperatorEdit() {
-  const index  = parseInt(document.getElementById('edit-op-index').value);
-  const name   = document.getElementById('edit-op-name').value.trim();
-  const role   = document.getElementById('edit-op-role').value.trim();
-  const access = document.getElementById('edit-op-access').value;
-  if (!name) { showToast('Name cannot be empty.', 'error'); return; }
-
-  const oldName = operatorList[index].name;
-  operatorList[index] = { name, role, gen_access: access };
-  renderOperatorsTab(operatorList);
-  closeEditOpModal();
-
-  try {
-    // Remove old entry and re-add with new details
-    await apiCall({ action: 'removeOperator', name: oldName });
-    await apiCall({ action: 'addOperator', operator: { name, role, gen_access: access } });
-    showToast(`${name} updated.`, 'success');
-  } catch(e) {
-    showToast(`${name} updated locally.`, 'success');
-  }
-}
-
 // ── CONFIG ───────────────────────────────────────────────────
 async function loadConfig() {
   document.getElementById('config-loading').style.display = 'block';
@@ -2317,69 +2092,21 @@ async function loadConfig() {
     const result = await apiCall({ action: 'getConfig' });
     data = (result && result.status === 'ok') ? result : null;
   } catch(e) { data = null; }
-  if (!data) data = { operators: getDemoOperators() };
+  if (!data) { document.getElementById('config-loading').textContent = NO_LOAD; return; }
 
-  operatorList = data.operators || [];
-  renderOperators(operatorList);
+  data.intervals.forEach(i => {        // the intervals that are really in use
+    const el = document.getElementById('cfg-' + i.generator.slice(0, 3) + '-' + { 'Engine Oil':'oil', 'Oil Filter':'oilf', 'Fuel Filter':'fuel', 'Air Filter':'air', 'Water Filter':'wf' }[i.task]);
+    if (el) el.value = i.interval_hours;
+  });
 
   document.getElementById('config-loading').style.display = 'none';
   document.getElementById('config-content').style.display = 'block';
 }
 
-function renderOperators(ops) {
-  // Used by loadConfig for backwards compat — delegates to the operators tab renderer
-  operatorList = ops;
-  if (document.getElementById('ops-table-body')) renderOperatorsTab(ops);
-}
-
-// In-memory operator list (syncs to sheet via GAS on add/remove)
-let operatorList = [];
-
-async function addOperator() {
-  const name   = document.getElementById('new-op-name').value.trim();
-  const role   = document.getElementById('new-op-role').value.trim();
-  const access = document.getElementById('new-op-access').value;
-  if (!name) { showToast('Please enter the operator name.', 'error'); return; }
-  if (!role) { showToast('Please enter a role or title.', 'error'); return; }
-
-  const newOp = { name, role, gen_access: access };
-  operatorList.push(newOp);
-  renderOperatorsTab(operatorList);
-
-  document.getElementById('new-op-name').value = '';
-  document.getElementById('new-op-role').value = '';
-
-  try {
-    await apiCall({ action: 'addOperator', operator: newOp });
-    showToast(`${name} added as operator.`, 'success');
-  } catch(e) {
-    showToast(`${name} added. Will sync to sheet once GAS URL is configured.`, 'success');
-  }
-}
-
-async function removeOperator(index) {
-  const op = operatorList[index];
-  if (!confirm(`Remove ${op.name} from operators?`)) return;
-  operatorList.splice(index, 1);
-  renderOperatorsTab(operatorList);
-
-  try {
-    await apiCall({ action: 'removeOperator', name: op.name });
-    showToast(`${op.name} removed.`, 'success');
-  } catch(e) {
-    showToast(`${op.name} removed locally.`, 'success');
-  }
-}
-
 async function saveConfig(gen, task, inputId) {
   const hours = document.getElementById(inputId).value;
   if (!hours) return;
-  try {
-    const r = await apiCall({ action: 'saveConfig', generator: gen + ' KVA', task, interval_hours: parseInt(hours) });
-    showToast(`Config saved: ${gen} KVA ${task} → every ${hours} hrs`, 'success');
-  } catch(e) {
-    showToast(`(Dev mode) Config saved: ${gen} KVA ${task} → every ${hours} hrs`, 'success');
-  }
+  if (await save({ action: 'saveConfig', generator: gen + ' KVA', task, interval_hours: parseInt(hours) })) showToast(`Saved: ${gen} KVA ${task} every ${hours} hours`, 'success');
 }
 
 // ── SUBMISSION LOG ────────────────────────────────────────────
@@ -2399,7 +2126,7 @@ async function loadSubLog() {
     const result = await apiCall({ action: 'getReport', generator: gen, from, to, status });
     data = (result && result.status === 'ok') ? result : null;
   } catch(e) { data = null; }
-  if (!data) data = { logs: getDemoLogs() };
+  if (!data) { document.getElementById('sublog-loading').textContent = NO_LOAD; return; }
 
   subLogData = data.logs || [];
   renderSubLog(subLogData);
@@ -2474,12 +2201,7 @@ async function saveEdit() {
     remarks:    document.getElementById('edit-remarks').value,
   };
 
-  try {
-    const r = await apiCall({ action: 'editRow', row_index: subLogData[index]._row, data: updated });
-    if (r.status !== 'ok') throw new Error(r.message);
-  } catch(e) {
-    // In dev mode, update locally
-  }
+  if (!await save({ action: 'editRow', row_index: subLogData[index]._row, data: updated })) return;
 
   subLogData[index] = updated;
   renderSubLog(subLogData);
@@ -2491,39 +2213,8 @@ async function deleteRow(index) {
   const r = subLogData[index];
   if (!confirm(`Delete submission: ${r.date} · ${r.generator} · ${r.shift} shift · ${r.operator}?\n\nThis cannot be undone.`)) return;
 
-  try {
-    await apiCall({ action: 'deleteRow', row_index: r._row });
-  } catch(e) {
-    // Dev mode — delete locally
-  }
-
-  subLogData.splice(index, 1);
-  renderSubLog(subLogData);
-  showToast('Submission deleted.', 'success');
-}
-
-// ── PIN ──────────────────────────────────────────────────────
-function pinDigit(d) {
-  if (pinBuffer.length >= 4) return;
-  pinBuffer += d;
-  document.getElementById('pd' + (pinBuffer.length-1)).classList.add('filled');
-}
-function pinClear() {
-  pinBuffer = '';
-  for (let i=0;i<4;i++) document.getElementById('pd'+i).classList.remove('filled');
-  document.getElementById('pin-error').style.display = 'none';
-}
-function pinEnter() {
-  if (pinBuffer === PIN) {
-    maintUnlocked = true;
-    document.getElementById('pin-modal').classList.remove('show');
-    pinBuffer = '';
-    for (let i=0;i<4;i++) document.getElementById('pd'+i).classList.remove('filled');
-    if (pinTarget) switchTab(pinTarget);
-  } else {
-    document.getElementById('pin-error').style.display = 'block';
-    pinClear();
-  }
+  if (await save({ action: 'deleteRow', row_index: r._row })) showToast('Submission deleted.', 'success');
+  loadSubLog();                                  // the row numbers have moved, so load them again
 }
 
 // ── TOAST ────────────────────────────────────────────────────
@@ -2536,86 +2227,22 @@ function showToast(msg, type='success') {
   setTimeout(() => { t.className = 'toast'; }, 4000);
 }
 
-// ── DEMO DATA (used when GAS not connected) ──────────────────
-function getDemoData() {
-  return {
-    today_submissions: 3,
-    today_faults: 0,
-    maint_due: 2,
-    generators: getDemoGenData(),
-    recent_logs: getDemoLogs()
-  };
-}
-function getDemoGenData() {
-  return {
-    '340': { submitted: true, overall: 'OK', shift: 'Morning', operator: 'Engr Bilal Tariq', meter_oh: 10568, oil_level: 'Full', coolant: 'Full', battery_water: 'Full', fuel: '75%', noise: 'None', filter_cond: 'Good' },
-    '110': { submitted: true, overall: 'OK', shift: 'Morning', operator: 'Operator A', meter_oh: 10719, oil_level: 'Full', coolant: 'Full', battery_water: 'Full', fuel: 'Full', noise: 'None', filter_cond: 'Good' },
-    '500': { submitted: false, overall: null }
-  };
-}
-function getDemoLogs() {
-  return [
-    { date: new Date().toISOString().slice(0,10), generator: '340 KVA', shift: 'Morning', operator: 'Engr Bilal Tariq', meter_oh: 10568, overall: 'OK', gen_status: 'Running', voltage: 415, frequency: 50, remarks: '' },
-    { date: new Date().toISOString().slice(0,10), generator: '110 KVA', shift: 'Morning', operator: 'Operator A', meter_oh: 10719, overall: 'OK', gen_status: 'Running', voltage: 415, frequency: 50, remarks: '' },
-    { date: new Date(Date.now()-86400000).toISOString().slice(0,10), generator: '500 KVA', shift: 'Afternoon', operator: 'Engr Bilal Tariq', meter_oh: 450, overall: 'Maintenance Required', gen_status: 'Running', voltage: 415, frequency: 50, remarks: 'Engine oil due for replacement' },
-  ];
-}
-function getDemoDueItems() {
-  return [
-    { generator: '340 KVA', task: 'Engine Oil', last_oh: 10468, current_oh: 10568, interval: 200, next_due_oh: 10668, hours_until_due: 100 },
-    { generator: '340 KVA', task: 'Oil Filter', last_oh: 10226, current_oh: 10568, interval: 400, next_due_oh: 10626, hours_until_due: 58 },
-    { generator: '340 KVA', task: 'Fuel Filter', last_oh: 10226, current_oh: 10568, interval: 400, next_due_oh: 10626, hours_until_due: 58 },
-    { generator: '340 KVA', task: 'Air Filter', last_oh: 10226, current_oh: 10568, interval: 500, next_due_oh: 10726, hours_until_due: 158 },
-    { generator: '110 KVA', task: 'Engine Oil', last_oh: 10512, current_oh: 10719, interval: 250, next_due_oh: 10762, hours_until_due: 43 },
-    { generator: '110 KVA', task: 'Oil Filter', last_oh: 10259, current_oh: 10719, interval: 500, next_due_oh: 10759, hours_until_due: 40 },
-    { generator: '110 KVA', task: 'Fuel Filter', last_oh: 10635, current_oh: 10719, interval: 500, next_due_oh: 11135, hours_until_due: 416 },
-    { generator: '500 KVA', task: 'Engine Oil', last_oh: 363, current_oh: 450, interval: 200, next_due_oh: 563, hours_until_due: 113 },
-    { generator: '500 KVA', task: 'Water Filter', last_oh: 363, current_oh: 450, interval: 500, next_due_oh: 863, hours_until_due: 413 },
-  ];
-}
-function getDemoMaintHistory() {
-  return [
-    { date: '2026-02-12', generator: '340 KVA', task: 'Engine Oil', oh_at_service: 10468, next_due_oh: 10668, technician: 'Engr Bilal Tariq', notes: 'SAE 15W-40 changed' },
-    { date: '2026-01-22', generator: '340 KVA', task: 'Oil Filter', oh_at_service: 10226, next_due_oh: 10626, technician: 'Engr Bilal Tariq', notes: 'Filter replaced' },
-    { date: '2025-11-01', generator: '110 KVA', task: 'Engine Oil', oh_at_service: 10512, next_due_oh: 10762, technician: 'Tech Team', notes: '' },
-    { date: '2025-11-16', generator: '500 KVA', task: 'Engine Oil', oh_at_service: 363, next_due_oh: 563, technician: 'Engr Bilal Tariq', notes: 'Full service completed' },
-    { date: '2025-11-16', generator: '500 KVA', task: 'Water Filter', oh_at_service: 363, next_due_oh: 863, technician: 'Engr Bilal Tariq', notes: '' },
-  ];
-}
-function getDemoOperators() {
-  return [
-    { name: 'Operator A', role: 'Generator Operator', gen_access: 'All' },
-    { name: 'Operator B', role: 'Generator Operator', gen_access: 'All' },
-  ];
-}
-
 // ═══════════════════════════════════════════════════════════
 // DIESEL CONFIG MODULE
 // ═══════════════════════════════════════════════════════════
 
-// In-session adjustment log (appended to on each save)
-let dieselAdjustmentLog = [];
-
 async function loadDieselConfig() {
+  await initLiveStock();
   // Render current stock hero
   renderStockHero('dconfig-stock-hero', getRunningStock());
-
-  // Update par level display
-  document.getElementById('dc-current-par').textContent = MIN_PAR.toLocaleString() + ' L';
-  document.getElementById('dc-new-par').value = MIN_PAR;
 
   // Load adjustment history from GAS (or session)
   document.getElementById('dc-history-loading').style.display = 'block';
   document.getElementById('dc-history-content').style.display = 'none';
 
-  let history = [];
-  try {
-    const result = await apiCall({ action: 'getDieselAdjustments' });
-    if (result && result.status === 'ok') history = result.adjustments || [];
-    else throw new Error('no data');
-  } catch(e) {
-    history = dieselAdjustmentLog;
-  }
+  let history;
+  try { history = (await apiCall({ action: 'getDieselAdjustments' })).adjustments || []; }
+  catch(e) { document.getElementById('dc-history-loading').textContent = NO_LOAD; return; }
 
   renderAdjustmentHistory(history);
   document.getElementById('dc-history-loading').style.display = 'none';
@@ -2630,11 +2257,12 @@ function previewAdjustment() {
   }
 
   const calculated = getRunningStock();
-  const diff = actual - calculated;
-  const diffText = diff === 0 ? '± 0 L' : (diff > 0 ? '+' : '') + diff.toLocaleString() + ' L';
+  if (calculated === null && !stockUnknown) { showToast(NO_LOAD, 'error'); return; }
+  const diff = calculated === null ? 0 : actual - calculated;
+  const diffText = calculated === null ? 'first balance' : diff === 0 ? '± 0 L' : (diff > 0 ? '+' : '') + diff.toLocaleString() + ' L';
   const diffColor = diff === 0 ? 'var(--muted)' : diff > 0 ? 'var(--green)' : 'var(--red)';
 
-  document.getElementById('dc-prev-calc').textContent   = calculated.toLocaleString() + ' L';
+  document.getElementById('dc-prev-calc').textContent   = calculated === null ? 'not known' : calculated.toLocaleString() + ' L';
   document.getElementById('dc-prev-actual').textContent = actual.toLocaleString() + ' L';
   document.getElementById('dc-prev-diff').textContent   = diffText;
   document.getElementById('dc-prev-diff').style.color   = diffColor;
@@ -2652,40 +2280,21 @@ async function applyAdjustment() {
   if (!by)                          { showToast('Please enter who is making this adjustment.', 'error'); return; }
 
   const calculated = getRunningStock();
+  if (calculated === null && !stockUnknown) { showToast(NO_LOAD, 'error'); return; }
   const variance   = actual - calculated;
 
-  if (!confirm(`Apply stock correction?\n\nSystem shows: ${calculated.toLocaleString()} L\nActual on ground: ${actual.toLocaleString()} L\nVariance: ${variance > 0 ? '+' : ''}${variance.toLocaleString()} L\n\nAll stock displays will update immediately.`)) return;
+  if (!confirm(calculated === null ? `Save ${actual.toLocaleString()} L as the first diesel balance?` : `Apply stock correction?\n\nSystem shows: ${calculated.toLocaleString()} L\nActual on ground: ${actual.toLocaleString()} L\nVariance: ${variance > 0 ? '+' : ''}${variance.toLocaleString()} L\n\nAll stock displays will update immediately.`)) return;
 
-  // Apply the override — this becomes the new live stock for all displays and survives session
-  DIESEL_STOCK_OVERRIDE = actual;
-  setLiveStock(actual);
-
-  // Log the adjustment entry
-  const entry = { date, calculated, adjusted_to: actual, variance, reason, notes, by };
-  dieselAdjustmentLog.unshift(entry);
-
-  // Persist to GAS
-  try {
-    await apiCall({ action: 'saveDieselAdjustment', ...entry });
-  } catch(e) {
-    // Already applied locally, GAS sync optional
-  }
-
+  if (!await save({ action: 'saveDieselAdjustment', date, adjusted_to: actual, reason, notes, by })) return;
   showToast(`Stock adjusted to ${actual.toLocaleString()} L. All displays updated.`, 'success');
-
-  // Refresh all diesel displays that are currently visible or will be loaded
-  renderStockHero('dconfig-stock-hero', getRunningStock());
-  if (document.getElementById('stock-hero-block').innerHTML)     renderStockHero('stock-hero-block',     getRunningStock());
-  if (document.getElementById('delivery-stock-hero').innerHTML)  renderStockHero('delivery-stock-hero',  getRunningStock());
 
   // Clear form
   document.getElementById('dc-actual-stock').value = '';
   document.getElementById('dc-notes').value = '';
-  document.getElementById('dc-adjusted-by').value = '';
+  document.getElementById('dc-adjusted-by').value = me.name;
   document.getElementById('dc-preview').style.display = 'none';
 
-  // Re-render adjustment history
-  renderAdjustmentHistory(dieselAdjustmentLog);
+  loadDieselConfig();
 }
 
 function renderAdjustmentHistory(entries) {
@@ -2712,112 +2321,31 @@ function renderAdjustmentHistory(entries) {
   document.getElementById('dc-history-body').innerHTML = tbody;
 }
 
-function saveParLevel() {
-  const newPar = parseInt(document.getElementById('dc-new-par').value);
-  if (!newPar || newPar < 100) { showToast('Please enter a valid par level (minimum 100 L).', 'error'); return; }
-
-  // MIN_PAR is const so we shadow it with a module-level variable approach
-  // Re-assign the display reference and gate logic uses this variable
-  window.DIESEL_PAR_OVERRIDE = newPar;
-  document.getElementById('dc-current-par').textContent = newPar.toLocaleString() + ' L';
-
-  // Refresh stock hero to reflect new par colour threshold
-  renderStockHero('dconfig-stock-hero', getRunningStock());
-  if (document.getElementById('stock-hero-block').innerHTML)    renderStockHero('stock-hero-block',    getRunningStock());
-  if (document.getElementById('delivery-stock-hero').innerHTML) renderStockHero('delivery-stock-hero', getRunningStock());
-
-  showToast(`Minimum par level updated to ${newPar.toLocaleString()} L.`, 'success');
-}
-
-
 // ═══════════════════════════════════════════════════════════
 
-// ── Historical seed data (from Excel 2024-2026) ───────────
-const DIESEL_HISTORY = [
-  {month:'Jul 2024', gen340:200,  gen110:0,    gen500:0,    inn45:100,  inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Aug 2024', gen340:210,  gen110:0,    gen500:0,    inn45:50,   inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Sep 2024', gen340:270,  gen110:0,    gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Oct 2024', gen340:0,    gen110:0,    gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Nov 2024', gen340:0,    gen110:0,    gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Dec 2024', gen340:200,  gen110:0,    gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Jan 2025', gen340:5800, gen110:500,  gen500:1600, inn45:400,  inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:80,  dayna:0,   pistenbully:597, gmvigo:0,  received:20},
-  {month:'Feb 2025', gen340:5300, gen110:600,  gen500:700,  inn45:200,  inn33:800, gv:0,   snowblwr:40,  tractor:0,  loader:140, dayna:0,   pistenbully:790, gmvigo:0,  received:0},
-  {month:'Mar 2025', gen340:600,  gen110:1600, gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:192, gmvigo:0,  received:0},
-  {month:'Apr 2025', gen340:200,  gen110:100,  gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'May 2025', gen340:0,    gen110:100,  gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Jun 2025', gen340:200,  gen110:100,  gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Jul 2025', gen340:200,  gen110:0,    gen500:0,    inn45:0,    inn33:0,   gv:30,  snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Aug 2025', gen340:0,    gen110:0,    gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Sep 2025', gen340:0,    gen110:0,    gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Oct 2025', gen340:0,    gen110:100,  gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Nov 2025', gen340:0,    gen110:100,  gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Dec 2025', gen340:0,    gen110:100,  gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:2000},
-  {month:'Jan 2026', gen340:200,  gen110:0,    gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:20, loader:20,  dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Feb 2026', gen340:200,  gen110:20,   gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:2000},
-  {month:'Mar 2026', gen340:0,    gen110:0,    gen500:0,    inn45:0,    inn33:0,   gv:0,   snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-  {month:'Apr 2026', gen340:1600, gen110:800,  gen500:0,    inn45:0,    inn33:20,  gv:40,  snowblwr:0,   tractor:0,  loader:19,  dayna:0,   pistenbully:0,   gmvigo:0,  received:2000},
-  {month:'May 2026', gen340:0,    gen110:0,    gen500:0,    inn45:0,    inn33:50,  gv:50,  snowblwr:0,   tractor:0,  loader:0,   dayna:0,   pistenbully:0,   gmvigo:0,  received:0},
-];
-
+let DIESEL_HISTORY = [];                  // litres per month, from the real records
+let historyFailed = false;
 const MIN_PAR = 1500; // litres — trigger reorder alert to Asif
 
 function dieselRowTotal(r) {
   return r.gen340 + r.gen110 + r.gen500 + r.inn45 + r.inn33 + r.gv +
-         r.snowblwr + r.tractor + r.loader + r.dayna + r.pistenbully + r.gmvigo;
+         r.snowblwr + r.tractor + r.loader + r.dayna + r.pistenbully + r.gmvigo + r.other;
 }
 
 // ── LIVE STOCK STATE ─────────────────────────────────────
-// This is the single source of truth for current stock.
-// It is fetched from GAS on page load (from the Diesel_Stock_Ledger sheet)
-// and mutated in-memory for immediate UI updates. Every mutation is also
-// written back to GAS so it survives page reloads.
+// It comes from the script: last tank measurement, plus deliveries, minus issues.
 let liveStockLitres = null;          // null = not yet loaded from server
-let liveStockLoading = false;
-
+let stockUnknown = false;            // true = loaded, but nobody has entered the tank balance yet
+const NO_BALANCE = 'The diesel balance is not entered yet. A manager writes it in Diesel Config. Please keep entering every delivery and every issue.';
 async function initLiveStock() {
-  if (liveStockLoading) return;
-  liveStockLoading = true;
-  try {
-    const result = await apiCallWithTimeout({ action: 'getCurrentStock' }, 10000);
-    if (result && result.status === 'ok' && typeof result.stock === 'number') {
-      liveStockLitres = result.stock;
-    } else {
-      liveStockLitres = getStockFromSeedHistory(); // fallback
-    }
-  } catch(e) {
-    liveStockLitres = getStockFromSeedHistory(); // offline fallback
-  }
-  liveStockLoading = false;
+  try { setLiveStock((await apiCallWithTimeout({ action: 'getCurrentStock' }, 30000)).stock); }
+  catch(e) { liveStockLitres = null; stockUnknown = false; }
   refreshAllStockHeroes();
 }
 
-// Seed-history fallback — used only when GAS is unreachable
-function getStockFromSeedHistory() {
-  let stock = 0;
-  DIESEL_HISTORY.forEach(r => { stock += r.received - dieselRowTotal(r); });
-  return Math.max(0, stock);
-}
-
-// Manual stock override — set by Diesel Config adjustment
-let DIESEL_STOCK_OVERRIDE = null;
-
-function getRunningStock() {
-  // If a manual override was applied this session, use it
-  if (DIESEL_STOCK_OVERRIDE !== null) return Math.max(0, DIESEL_STOCK_OVERRIDE);
-  // Use the live figure fetched from the server
-  if (liveStockLitres !== null) return Math.max(0, liveStockLitres);
-  // Last resort: calculate from seed history
-  return getStockFromSeedHistory();
-}
-
-function setLiveStock(newValue) {
-  liveStockLitres = Math.max(0, newValue);
-  if (DIESEL_STOCK_OVERRIDE !== null) DIESEL_STOCK_OVERRIDE = liveStockLitres;
-}
-
-function getEffectivePar() {
-  return (window.DIESEL_PAR_OVERRIDE != null) ? window.DIESEL_PAR_OVERRIDE : MIN_PAR;
-}
+function getRunningStock() { return liveStockLitres; }
+function setLiveStock(litres) { liveStockLitres = litres; stockUnknown = litres === null; }
+function getEffectivePar() { return MIN_PAR; }
 
 function stockClass(litres) {
   const par = getEffectivePar();
@@ -2832,6 +2360,7 @@ function stockBarPct(litres) {
 }
 
 function renderStockHero(elId, litres) {
+  if (litres === null) { document.getElementById(elId).textContent = stockUnknown ? NO_BALANCE : 'The diesel stock is not loaded yet.'; return; }
   const par = getEffectivePar();
   const cls = stockClass(litres);
   const pct = stockBarPct(litres);
@@ -2868,12 +2397,12 @@ async function loadDieselLog() {
   const from     = document.getElementById('dl-from').value;
   const to       = document.getElementById('dl-to').value;
 
-  let logs = [];
+  let logs;
   try {
     // Fetch from both sources in parallel
     const [issuesResult, checkLogResult] = await Promise.all([
-      apiCallWithTimeout({ action: 'getDieselIssues', consumer, from, to }, 12000).catch(() => null),
-      apiCallWithTimeout({ action: 'getDieselLog',   consumer, from, to }, 12000).catch(() => null),
+      apiCallWithTimeout({ action: 'getDieselIssues', consumer, from, to }, 30000),
+      apiCallWithTimeout({ action: 'getDieselLog',   consumer, from, to }, 30000),
     ]);
 
     // Diesel_Issues rows (manual issuances and historical import)
@@ -2907,7 +2436,7 @@ async function loadDieselLog() {
     if (consumer) logs = logs.filter(r => r.consumer === consumer || r.consumer.includes(consumer));
 
   } catch(e) {
-    logs = getDemoDieselLogs();
+    document.getElementById('diesel-log-loading').textContent = NO_LOAD; return;
   }
 
   document.getElementById('dl-count').textContent = `${logs.length} record${logs.length !== 1 ? 's' : ''}`;
@@ -2959,9 +2488,39 @@ function setOverviewPeriod(period, btn) {
 async function loadDieselOverview() {
   document.getElementById('overview-loading').style.display = 'block';
   document.getElementById('overview-content').style.display = 'none';
+  try {
+    const [out, inn] = await Promise.all([apiCallWithTimeout({ action: 'getDieselIssues' }, 30000), apiCallWithTimeout({ action: 'getDieselDeliveries' }, 30000)]);
+    buildHistory(out.issues || [], inn.deliveries || []);
+  } catch(e) { document.getElementById('overview-loading').textContent = NO_LOAD; return; }
   renderDieselOverview();
   document.getElementById('overview-loading').style.display = 'none';
   document.getElementById('overview-content').style.display = 'block';
+}
+
+const CONSUMER_KEY = {
+  '340 KVA Generator':      'gen340',
+  '110 KVA Generator':      'gen110',
+  '500 KVA Generator':      'gen500',
+  'Samsons Inn 45 KVA':     'inn45',
+  'Samsons Inn 33 KVA':     'inn33',
+  'Green Valley Generator': 'gv',
+  'PistenBully':            'pistenbully',
+  'Snow Blower':            'snowblwr',
+  'Tractor 360':            'tractor',
+  'Loader (FL-01)':         'loader',
+  'Dayna AK1214':           'dayna',
+  'GM Vigo':                'gmvigo',
+};
+function buildHistory(issues, deliveries) {
+  const m = {};
+  const row = date => {
+    const k = date.slice(0, 7);
+    if (!m[k]) { m[k] = { ym: k, month: new Date(k + '-01T00:00:00').toLocaleString('en-GB', { month: 'long' }).slice(0, 3) + ' ' + k.slice(0, 4), other: 0, received: 0 }; Object.values(CONSUMER_KEY).forEach(x => m[k][x] = 0); }
+    return m[k];
+  };
+  issues.forEach(r => { row(r.date)[CONSUMER_KEY[r.consumer] || 'other'] += Math.abs(r.litres) || 0; });
+  deliveries.forEach(r => { row(r.date).received += parseFloat(r.litres) || 0; });
+  DIESEL_HISTORY = Object.values(m).sort((a, b) => a.ym.localeCompare(b.ym));
 }
 
 function getFilteredHistory(period) {
@@ -2987,7 +2546,7 @@ function renderDieselOverview() {
   renderStockHero('stock-hero-block', currentStock);
 
   // Totals
-  const totals = { gen340:0, gen110:0, gen500:0, inn45:0, inn33:0, gv:0, snowblwr:0, tractor:0, loader:0, dayna:0, pistenbully:0, gmvigo:0, received:0 };
+  const totals = { gen340:0, gen110:0, gen500:0, inn45:0, inn33:0, gv:0, snowblwr:0, tractor:0, loader:0, dayna:0, pistenbully:0, gmvigo:0, other:0, received:0 };
   rows.forEach(r => { Object.keys(totals).forEach(k => { totals[k] += r[k] || 0; }); });
   const totalUsed = dieselRowTotal(totals);
 
@@ -3028,6 +2587,7 @@ function renderDieselOverview() {
     { key:'loader',     label:'Loader (FL-01)',        color:'#dc2626' },
     { key:'dayna',      label:'Dayna AK1214',          color:'#6b7280' },
     { key:'gmvigo',     label:'GM Vigo',               color:'#374151' },
+    { key:'other',      label:'Other',                 color:'#94a3b8' },
   ];
   let cards = '';
   consumers.forEach(c => {
@@ -3043,21 +2603,12 @@ function renderDieselOverview() {
   });
   document.getElementById('consumer-breakdown').innerHTML = cards || '<p style="color:var(--muted);font-size:13px;padding:10px 0;">No data for selected period.</p>';
 
-  // Monthly trend table — show running stock
-  let runningStock = 0;
-  // Calculate opening stock from all data
-  let allReceived = 0, allUsed = 0;
-  DIESEL_HISTORY.forEach(r => { allReceived += r.received; allUsed += dieselRowTotal(r); });
-  // Build running stock per month
-  let cumStock = 0;
+  // Monthly table, newest first
   let tbody = '';
-  DIESEL_HISTORY.forEach(r => {
+  [...DIESEL_HISTORY].reverse().forEach(r => {
     const used = dieselRowTotal(r);
     const otherGens = r.inn45 + r.inn33 + r.gv;
-    const vehicles = r.snowblwr + r.tractor + r.loader + r.dayna + r.pistenbully + r.gmvigo;
-    cumStock += r.received - used;
-    const stockVal = Math.max(0, cumStock);
-    const stockCls = stockVal <= 0 ? 'color:var(--red)' : stockVal <= MIN_PAR ? 'color:var(--amber)' : 'color:var(--green)';
+    const vehicles = r.snowblwr + r.tractor + r.loader + r.dayna + r.pistenbully + r.gmvigo + r.other;
     tbody += `<tr>
       <td style="font-weight:600;">${r.month}</td>
       <td>${r.gen340.toLocaleString()}</td>
@@ -3067,7 +2618,6 @@ function renderDieselOverview() {
       <td style="color:var(--muted);">${vehicles.toLocaleString()}</td>
       <td style="font-weight:700;color:var(--amber)">${used.toLocaleString()} L</td>
       <td style="color:var(--green);">${r.received.toLocaleString()}</td>
-      <td style="font-weight:700;${stockCls}">${stockVal.toLocaleString()} L</td>
     </tr>`;
   });
   document.getElementById('monthly-trend-body').innerHTML = tbody;
@@ -3075,7 +2625,7 @@ function renderDieselOverview() {
 
 // ── DIESEL DELIVERY TAB ───────────────────────────────────
 async function loadDieselDelivery() {
-  // Render hero with current known stock while we wait for the fetch
+  initLiveStock();
   renderStockHero('delivery-stock-hero', getRunningStock());
 
   document.getElementById('delivery-loading').style.display = 'block';
@@ -3087,21 +2637,12 @@ async function loadDieselDelivery() {
     if (result && result.status === 'ok') deliveries = result.deliveries || [];
     else throw new Error('no data');
   } catch(e) {
-    deliveries = getDemoDeliveries();
+    document.getElementById('delivery-loading').textContent = NO_LOAD; return;
   }
 
   // Sort newest first by date, show only the 10 most recent
   deliveries.sort((a, b) => b.date.localeCompare(a.date));
   deliveries = deliveries.slice(0, 10);
-
-  // If the sheet has a more recent stock_after than our in-memory value, sync it
-  if (deliveries.length > 0) {
-    const latestSheetStock = parseFloat(deliveries[0].stock_after);
-    if (!isNaN(latestSheetStock) && latestSheetStock > 0 && DIESEL_STOCK_OVERRIDE === null) {
-      // Only sync if we haven't applied a manual override this session
-      liveStockLitres = latestSheetStock;
-    }
-  }
 
   renderStockHero('delivery-stock-hero', getRunningStock());
   renderDeliveryHistory(deliveries);
@@ -3124,7 +2665,7 @@ function renderDeliveryHistory(deliveries) {
       <td>${total !== '—' ? 'PKR ' + total : '—'}</td>
       <td style="color:var(--muted);font-size:11px;">${d.invoice || '—'}</td>
       <td>${d.received_by || '—'}</td>
-      <td style="${stockCls}">${stockAfterNum.toLocaleString()} L</td>
+      <td style="${stockCls}">${d.stock_after === '' || d.stock_after === undefined ? '—' : stockAfterNum.toLocaleString() + ' L'}</td>
     </tr>`;
   });
   document.getElementById('delivery-body').innerHTML = tbody || '<tr><td colspan="8" style="text-align:center;color:var(--muted);padding:30px;">No deliveries logged yet.</td></tr>';
@@ -3141,36 +2682,17 @@ async function submitDelivery() {
   if (!litres || litres <= 0) { showToast('Please enter a valid litres amount.', 'error'); return; }
   if (!supplier)              { showToast('Please enter the supplier name.', 'error'); return; }
 
-  // Step 1: calculate new stock BEFORE writing to GAS
-  const stockAfter = getRunningStock() + litres;
-
-  const payload = {
-    action: 'submitDieselDelivery',
-    date, litres, supplier, price, invoice,
-    received_by: receivedBy,
-    stock_after: stockAfter
-  };
-
-  try {
-    const r = await apiCall(payload);
-    if (r.status !== 'ok') throw new Error(r.message);
-  } catch(e) {
-    // Continue — update locally even if GAS fails
-  }
-
-  // Step 2: update live stock state — this persists across the session
+  // The script counts the new stock and sends it back
+  const r = await save({ action: 'submitDieselDelivery', date, litres, supplier, price, invoice, received_by: receivedBy });
+  if (!r) return;
+  const stockAfter = r.stock;
   setLiveStock(stockAfter);
 
-  // Step 3: also update DIESEL_HISTORY received for the Overview charts
-  const mLabel = new Date().toLocaleString('en-GB', {month:'short'}) + ' ' + new Date().getFullYear();
-  const existing = DIESEL_HISTORY.find(r => r.month === mLabel);
-  if (existing) { existing.received += litres; }
-  else { DIESEL_HISTORY.push({ month: mLabel, gen340:0,gen110:0,gen500:0,inn45:0,inn33:0,gv:0,snowblwr:0,tractor:0,loader:0,dayna:0,pistenbully:0,gmvigo:0, received: litres }); }
-
-  // Step 4: refresh all displays
   refreshAllStockHeroes();
 
-  if (stockAfter <= getEffectivePar()) {
+  if (stockAfter === null) {
+    showToast(`Delivery of ${litres.toLocaleString()} L logged.`, 'success');
+  } else if (stockAfter <= getEffectivePar()) {
     showToast(`⚠️ Delivery logged but stock (${stockAfter.toLocaleString()} L) is still below minimum par.`, 'error');
   } else {
     showToast(`Delivery of ${litres.toLocaleString()} L logged. Stock: ${stockAfter.toLocaleString()} L.`, 'success');
@@ -3182,9 +2704,8 @@ async function submitDelivery() {
 }
 
 // ── DIESEL ISSUANCE ───────────────────────────────────────
-let issuanceLog = []; // in-session cache
-
 function loadDieselOut() {
+  initLiveStock();
   // Render stock hero for this tab
   renderStockHero('diesel-out-stock-hero', getRunningStock());
   // Fetch issuance history from sheet
@@ -3205,7 +2726,7 @@ async function fetchIssuanceHistory() {
   let fetchError = null;
 
   try {
-    const result = await apiCallWithTimeout({ action: 'getDieselIssues', consumer, from, to }, 12000);
+    const result = await apiCallWithTimeout({ action: 'getDieselIssues', consumer, from, to }, 30000);
     if (result && result.status === 'ok') {
       sheetIssues = result.issues || [];
     } else {
@@ -3221,23 +2742,13 @@ async function fetchIssuanceHistory() {
     if (bodyEl)  bodyEl.innerHTML = `<tr><td colspan="6" style="text-align:center;padding:24px;">
       <div style="color:var(--red);font-weight:700;margin-bottom:6px;">⚠️ Could not load issuance history</div>
       <div style="color:var(--muted);font-size:12px;">${fetchError}</div>
-      <div style="color:var(--muted);font-size:11px;margin-top:8px;">Check: GAS is redeployed · Script URL is correct · Sheet exists</div>
+      <div style="color:var(--muted);font-size:11px;margin-top:8px;">Check: the internet connection</div>
       <button class="btn-secondary" style="margin-top:12px;" onclick="fetchIssuanceHistory()">↻ Retry</button>
     </td></tr>`;
     return;
   }
 
-  // Merge sheet rows with any in-session entries not yet persisted
-  const sessionOnly = issuanceLog.filter(s =>
-    !sheetIssues.some(r => r.date === s.date && r.consumer === s.consumer && Math.abs(r.litres - s.litres) < 0.5)
-  );
-  issuanceLog = [...sheetIssues, ...sessionOnly].sort((a,b) => b.date.localeCompare(a.date));
-
-  // Apply local filters
-  let rows = issuanceLog;
-  if (consumer) rows = rows.filter(r => r.consumer === consumer);
-  if (from)     rows = rows.filter(r => r.date >= from);
-  if (to)       rows = rows.filter(r => r.date <= to);
+  const rows = sheetIssues.sort((a,b) => b.date.localeCompare(a.date));
 
   if (countEl) countEl.textContent = `${rows.length} record${rows.length !== 1 ? 's' : ''}`;
   renderIssuanceTable(rows);
@@ -3263,7 +2774,7 @@ function clearIssuanceFilters() {
 function updateIssuePreview() {
   const litres = parseFloat(document.getElementById('issue-litres').value) || 0;
   const current = getRunningStock();
-  if (litres <= 0) { document.getElementById('issue-preview').style.display = 'none'; return; }
+  if (litres <= 0 || current === null) { document.getElementById('issue-preview').style.display = 'none'; return; }
   const stockAfter = Math.max(0, current - litres);
   const par = getEffectivePar();
 
@@ -3289,68 +2800,20 @@ async function submitIssue() {
   if (!litres || litres <= 0) { showToast('Please enter a valid litres amount.', 'error'); return; }
   if (!by)                    { showToast('Please enter who is issuing the diesel.', 'error'); return; }
 
-  // Step 1: validate stock is sufficient
+  // A wrong stock figure must never stop a record
   const currentStock = getRunningStock();
-  if (litres > currentStock) {
-    showToast(`Cannot issue ${litres.toLocaleString()} L — only ${currentStock.toLocaleString()} L in stock.`, 'error');
-    return;
-  }
+  if (currentStock !== null && litres > currentStock && !confirm(`The portal shows only ${currentStock.toLocaleString()} L in the tank. Save ${litres.toLocaleString()} L anyway?\n\nPlease also ask a manager to measure the tank.`)) return;
 
-  // Consumer key map for Overview chart updates
-  const consumerKeyMap = {
-    '340 KVA Generator':      'gen340',
-    '110 KVA Generator':      'gen110',
-    '500 KVA Generator':      'gen500',
-    'Samsons Inn 45 KVA':     'inn45',
-    'Samsons Inn 33 KVA':     'inn33',
-    'Green Valley Generator': 'gv',
-    'PistenBully':            'pistenbully',
-    'Snow Blower':            'snowblwr',
-    'Tractor 360':            'tractor',
-    'Loader (FL-01)':         'loader',
-    'Dayna AK1214':           'dayna',
-    'GM Vigo':                'gmvigo',
-  };
-
-  // Step 2: get correct post-issue stock and persist it
-  const stockAfter = Math.max(0, getRunningStock() - litres);
+  const r = await save({ action: 'submitDieselIssue', date, consumer, litres, issued_by: by, notes });
+  if (!r) return;
+  const stockAfter = r.stock;
   setLiveStock(stockAfter);
-
-  // Step 3: also update DIESEL_HISTORY for Overview charts
-  const mLabel = new Date().toLocaleString('en-GB', {month:'short'}) + ' ' + new Date().getFullYear();
-  const histRow = DIESEL_HISTORY.find(r => r.month === mLabel);
-  const histKey = consumerKeyMap[consumer] || null;
-  if (histRow && histKey) {
-    histRow[histKey] = (histRow[histKey] || 0) + litres;
-  } else {
-    const newRow = { month: mLabel, gen340:0,gen110:0,gen500:0,inn45:0,inn33:0,gv:0,snowblwr:0,tractor:0,loader:0,dayna:0,pistenbully:0,gmvigo:0, received:0 };
-    if (histKey) newRow[histKey] = litres;
-    DIESEL_HISTORY.push(newRow);
-  }
-
-  // Step 4: log to GAS
-  const payload = {
-    action: 'submitDieselIssue',
-    date, consumer, litres, issued_by: by, notes, stock_after: stockAfter
-  };
-
-  try {
-    await apiCall(payload);
-  } catch(e) {
-    // Local-only if GAS unreachable
-  }
-
-  // Step 4: add to in-session log and re-render
-  issuanceLog.unshift({ date, consumer, litres, stock_after: stockAfter, notes, by });
-  renderIssuanceTable(issuanceLog);
-
-  // Step 5: refresh all stock heroes (including the new Diesel Out tab hero)
   refreshAllStockHeroes();
-  const outHero = document.getElementById('diesel-out-stock-hero');
-  if (outHero) renderStockHero('diesel-out-stock-hero', getRunningStock());
 
   // Alert if below par
-  if (stockAfter <= getEffectivePar()) {
+  if (stockAfter === null) {
+    showToast(`Issued ${litres.toLocaleString()} L to ${consumer}.`, 'success');
+  } else if (stockAfter <= getEffectivePar()) {
     showToast(`⚠️ Stock now ${stockAfter.toLocaleString()} L — below minimum par. Order required.`, 'error');
   } else {
     showToast(`Issued ${litres.toLocaleString()} L to ${consumer}. Stock: ${stockAfter.toLocaleString()} L.`, 'success');
@@ -3359,7 +2822,7 @@ async function submitIssue() {
   // Clear form
   document.getElementById('issue-litres').value = '';
   document.getElementById('issue-notes').value = '';
-  document.getElementById('issue-by').value = '';
+  document.getElementById('issue-by').value = me.name;
   document.getElementById('issue-consumer').value = '';
   document.getElementById('issue-preview').style.display = 'none';
 
@@ -3370,34 +2833,18 @@ async function submitIssue() {
 function renderIssuanceTable(rows) {
   let tbody = '';
   rows.forEach(r => {
-    const stockCls = (r.stock_after || 0) <= getEffectivePar() ? 'color:var(--amber);font-weight:700;' : '';
+    const stockCls = r.stock_after !== '' && (r.stock_after || 0) <= getEffectivePar() ? 'color:var(--amber);font-weight:700;' : '';
     tbody += `<tr>
       <td>${r.date}</td>
       <td style="font-weight:600;">${r.consumer}</td>
       <td style="font-weight:700;color:var(--red);">−${(r.litres||0).toLocaleString()} L</td>
-      <td style="${stockCls}">${(r.stock_after||0).toLocaleString()} L</td>
+      <td style="${stockCls}">${r.stock_after === '' ? '—' : (r.stock_after||0).toLocaleString() + ' L'}</td>
       <td style="color:var(--muted);font-size:11px;">${r.notes || ''}</td>
       <td style="color:var(--muted);font-size:11px;">${r.by || r.issued_by || '—'}</td>
     </tr>`;
   });
   document.getElementById('issue-body').innerHTML = tbody ||
     '<tr><td colspan="6" style="text-align:center;color:var(--muted);padding:30px;">No issuance records found for the selected filters.</td></tr>';
-}
-
-// ── DIESEL DEMO DATA ──────────────────────────────────────
-function getDemoDieselLogs() {
-  const today = new Date().toISOString().slice(0,10);
-  return [
-    { date: today, generator: '340 KVA', consumer: '340 KVA Generator', litres: 200, notes: 'Normal operation', operator: 'Engr Bilal Tariq' },
-    { date: today, generator: '110 KVA', consumer: '110 KVA Generator', litres: 100, notes: 'Normal operation', operator: 'Operator A' },
-  ];
-}
-function getDemoDeliveries() {
-  return [
-    { date: '2026-01-04', litres: 2000, supplier: 'PSO', price: 295, invoice: 'INV-2026-001', received_by: 'Engr Bilal Tariq', stock_after: 4800 },
-    { date: '2026-01-14', litres: 2000, supplier: 'PSO', price: 295, invoice: 'INV-2026-004', received_by: 'Engr Bilal Tariq', stock_after: 3200 },
-    { date: '2026-02-01', litres: 2000, supplier: 'HASCOL', price: 297, invoice: 'INV-2026-011', received_by: 'Asif', stock_after: 3800 },
-  ];
 }
 
 </script>
